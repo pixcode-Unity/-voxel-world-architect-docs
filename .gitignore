@@ -1,0 +1,7 @@
+# Unity meta files (not needed for the docs site)
+*.meta
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+.vscode/

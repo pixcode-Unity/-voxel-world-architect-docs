@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel World Architect — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>Voxel World Architect</h1>
+<p><strong>A complete voxel world toolkit for Unity</strong> — design blocks, bake texture atlases, sculpt and procedurally generate worlds, build reusable structures, and ship a runtime that streams chunks smoothly with break/place interaction.</p>
+<p>By <strong>PixCode</strong></p>
+<hr>
+<p><img alt="Voxel World Architect hero shot" src="../Images/hero.png"></p>
+<hr>
+<h2>Features</h2>
+<ul><li>🎨 <strong>Block Designer</strong> — define blocks with per-face textures, hardness, gravity,</li></ul>
+<p>  transparency, liquids, custom meshes and break SFX/VFX.</p>
+<ul><li>🧱 <strong>Master Texture Atlas</strong> — one-click bake of all block textures into a single</li></ul>
+<p>  URP-ready atlas (1024×1024, 16×16 grid).</p>
+<ul><li>🗺️ <strong>Map Editor</strong> — load/save worlds, 9 in-scene sculpting brushes, and full</li></ul>
+<p>  procedural generation (noise, mountains, caves, water, terrain rules, structures).</p>
+<ul><li>🌳 <strong>Structure Editor</strong> — build reusable structures (trees, buildings) on a 3D grid.</li><li>⚙️ <strong>Terrain Rule Sets</strong> — height-based block layering, shareable across maps.</li><li>🚀 <strong>Runtime</strong> — <code>WorldManager</code> streams chunks by distance with an off-thread</li></ul>
+<p>  collider bake budget; <code>VoxelInteraction</code> handles mining/building.</p>
+<ul><li>🔌 <strong>Integration API</strong> — C# events (<code>OnVoxelChanged</code>, <code>OnBlockPlaced</code>, …) so you</li></ul>
+<p>  can hook the voxel world into your own gameplay.</p>
+<h2>Requirements</h2>
+<table><thead><tr><th>Requirement</th><th>Version</th></tr></thead><tbody><tr><td>Unity</td><td>2022.3 LTS or newer (uses Burst, Jobs)</td></tr><tr><td>Universal Render Pipeline (URP)</td><td>17.3.0+</td></tr><tr><td>Input System</td><td>1.18.0+</td></tr></tbody></table>
+<blockquote>The included <code>FPSController</code> uses the <strong>Input System</strong> package. Make sure *Project Settings → Player → Active Input Handling* is set to <strong>Both</strong> or <strong>Input System Package</strong>.</blockquote>
+<h2>Quick Start (5 minutes)</h2>
+<ol><li>Install the <strong>URP</strong> and <strong>Input System</strong> packages (see above).</li><li>Open the sample scene at <code>Assets/VoxelEnginePro/Scenes/SampleScene.unity</code>.</li><li>Press <strong>Play</strong> — walk with <strong>WASD</strong>, look with the <strong>mouse</strong>, <strong>left-click</strong> to</li></ol>
+<p>   mine and <strong>right-click</strong> to place blocks.</p>
+<ol><li>To build your own world, follow the <a href="01-Getting-Started.html">Getting Started guide</a>.</li></ol>
+<h2>Documentation</h2>
+<table><thead><tr><th>Guide</th><th>What it covers</th></tr></thead><tbody><tr><td><a href="01-Getting-Started.html">1. Getting Started</a></td><td>Install, sample scene, your first world</td></tr><tr><td><a href="02-Texture-Atlas.html">2. Texture Atlas</a></td><td>Baking the master atlas</td></tr><tr><td><a href="03-Block-Designer.html">3. Block Designer</a></td><td>Creating and configuring blocks</td></tr><tr><td><a href="04-Map-Editor.html">4. Map Editor</a></td><td>Sculpting &amp; procedural generation</td></tr><tr><td><a href="05-Terrain-Rules.html">5. Terrain Rules</a></td><td>Height-based block layering</td></tr><tr><td><a href="06-Structure-Editor.html">6. Structure Editor</a></td><td>Building reusable structures</td></tr><tr><td><a href="07-Runtime-Setup.html">7. Runtime Setup</a></td><td>WorldManager, interaction, FPS controller</td></tr><tr><td><a href="08-API-Reference.html">8. API Reference</a></td><td>Public events &amp; methods for integration</td></tr></tbody></table>
+<h2>Support</h2>
+<ul><li>Email: &lt;josevitorlopes096@gmail.com&gt;</li><li>Please include your Unity version and a description (or screenshot) of the issue.</li></ul>
+<hr>
+<p>© PixCode. All rights reserved.</p></body></html>

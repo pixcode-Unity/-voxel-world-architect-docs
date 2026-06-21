@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. API Reference — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>8. API Reference</h1>
+<p>This page lists the public C# surface you'll use to integrate Voxel World Architect into your own gameplay. All runtime types live in the namespace <strong><code>PixCode.VoxelWorldArchitect</code></strong>.</p>
+<p><a href="07-Runtime-Setup.html">← Runtime Setup</a> · <a href="README.html">Back to README →</a></p>
+<hr>
+<h2>8.1 WorldManager events</h2>
+<p>Subscribe to react to the world being built or changed.</p>
+<pre><code>using PixCode.VoxelWorldArchitect;
+
+public class ScoreOnMine : MonoBehaviour
+{
+    public WorldManager world;
+
+    void OnEnable()
+    {
+        world.OnVoxelChanged  += HandleVoxelChanged;
+        world.OnWorldGenerated += () =&gt; Debug.Log("World generated");
+        world.OnWorldLoaded    += map =&gt; Debug.Log($"Loaded {map.name}");
+        world.OnWorldCleared   += () =&gt; Debug.Log("World cleared");
+    }
+
+    void OnDisable()
+    {
+        world.OnVoxelChanged -= HandleVoxelChanged;
+    }
+
+    void HandleVoxelChanged(VoxelChange change)
+    {
+        if (change.IsRemoval)
+            Debug.Log($"Broke {change.PreviousBlock?.blockName} at {change.Position}");
+    }
+}</code></pre>
+<table><thead><tr><th>Event</th><th>Signature</th><th>Raised when</th></tr></thead><tbody><tr><td><code>OnVoxelChanged</code></td><td><code>Action&lt;VoxelChange&gt;</code></td><td>Any voxel is placed, removed or replaced.</td></tr><tr><td><code>OnWorldGenerated</code></td><td><code>Action</code></td><td>Procedural generation finishes.</td></tr><tr><td><code>OnWorldLoaded</code></td><td><code>Action&lt;VoxelMapAsset&gt;</code></td><td>A map is loaded from an asset.</td></tr><tr><td><code>OnWorldCleared</code></td><td><code>Action</code></td><td>The world is cleared.</td></tr></tbody></table>
+<h2>8.2 The <code>VoxelChange</code> struct</h2>
+<p>Passed to <code>OnVoxelChanged</code>. Describes one modification.</p>
+<table><thead><tr><th>Member</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>Position</code></td><td><code>Vector3Int</code></td><td>World-space cell that changed.</td></tr><tr><td><code>PreviousId</code> / <code>NewId</code></td><td><code>byte</code></td><td>Block id before/after (<code>0</code> = air).</td></tr><tr><td><code>PreviousBlock</code> / <code>NewBlock</code></td><td><code>VoxelBlock</code></td><td>Block definitions before/after (may be null).</td></tr><tr><td><code>IsPlacement</code></td><td><code>bool</code></td><td>Empty cell was filled.</td></tr><tr><td><code>IsRemoval</code></td><td><code>bool</code></td><td>Block was removed (became empty).</td></tr><tr><td><code>IsReplacement</code></td><td><code>bool</code></td><td>One block type swapped for a different one.</td></tr></tbody></table>
+<h2>8.3 WorldManager methods</h2>
+<p>The most useful public methods for gameplay and tooling:</p>
+<table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>SetVoxel(Vector3Int pos, byte id)</code></td><td>Place/replace a voxel; marks chunks dirty, updates borders, raises <code>OnVoxelChanged</code>.</td></tr><tr><td><code>byte GetVoxelAt(Vector3Int pos)</code></td><td>Read the block id at a cell (<code>0</code> = air).</td></tr><tr><td><code>BreakVoxel(Vector3 worldPos)</code></td><td>Remove the voxel at a world position.</td></tr><tr><td><code>VoxelBlock GetVoxelBlock(byte id)</code></td><td>Resolve a block id to its definition.</td></tr><tr><td><code>GenerateWorld(bool terrain = true, bool structures = true, bool applyEdits = false)</code></td><td>Procedurally (re)generate the active map.</td></tr><tr><td><code>LoadFromAsset(VoxelMapAsset asset)</code></td><td>Load a saved world from an asset.</td></tr><tr><td><code>ClearWorld()</code></td><td>Remove all chunks/voxels.</td></tr><tr><td><code>BeginBatchUpdate()</code> / <code>EndBatchUpdate()</code></td><td>Group many <code>SetVoxel</code> calls into a single rebuild.</td></tr><tr><td><code>bool IsVoxelTransparent(Vector3Int pos)</code></td><td>Whether the block at a cell is transparent.</td></tr><tr><td><code>bool ShouldRenderFace(Vector3Int voxel, Vector3Int neighbor)</code></td><td>Face-culling test between two cells.</td></tr><tr><td><code>CheckGravityAt(Vector3Int pos)</code></td><td>Trigger gravity evaluation for falling blocks.</td></tr><tr><td><code>SaveEditsToAsset()</code> / <code>BakeFullWorldToAsset()</code></td><td>Persist runtime edits back to the map asset.</td></tr></tbody></table>
+<h3>Bulk edits</h3>
+<p>Wrap many edits to avoid rebuilding chunks repeatedly:</p>
+<pre><code>world.BeginBatchUpdate();
+for (int x = 0; x &lt; 10; x++)
+    world.SetVoxel(new Vector3Int(x, 5, 0), grassId);
+world.EndBatchUpdate(); // one rebuild instead of ten</code></pre>
+<h2>8.4 VoxelInteraction events</h2>
+<p>On the player's interaction component:</p>
+<table><thead><tr><th>Event</th><th>Signature</th><th>Raised when</th></tr></thead><tbody><tr><td><code>OnBlockBroken</code></td><td><code>Action&lt;Vector3Int, VoxelBlock&gt;</code></td><td>A block finishes breaking.</td></tr><tr><td><code>OnBlockPlaced</code></td><td><code>Action&lt;Vector3Int, VoxelBlock&gt;</code></td><td>A block is placed.</td></tr><tr><td><code>OnBlockBreakProgress</code></td><td><code>Action&lt;Vector3Int, VoxelBlock, float&gt;</code></td><td>Mining progress (0–1) updates each frame.</td></tr></tbody></table>
+<pre><code>voxelInteraction.OnBlockBroken += (pos, block) =&gt;
+    inventory.Add(block.blockName, 1);
+
+voxelInteraction.OnBlockBreakProgress += (pos, block, t) =&gt;
+    miningBar.value = t; // 0..1</code></pre>
+<blockquote>For most gameplay logic prefer <code>WorldManager.OnVoxelChanged</code> (fires for *all* changes, including procedural and scripted edits). Use the <code>VoxelInteraction</code> events when you specifically care about the *player's* mining/building actions.</blockquote>
+<h2>8.5 VoxelBlock (block definition)</h2>
+<p><code>VoxelBlock</code> is a ScriptableObject; the fields below are commonly read in gameplay:</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>blockName</code></td><td><code>string</code></td><td>Display name.</td></tr><tr><td><code>id</code></td><td><code>byte</code></td><td>Unique id (<code>0</code> = air).</td></tr><tr><td><code>isIndestructible</code></td><td><code>bool</code></td><td>Cannot be mined.</td></tr><tr><td><code>hardness</code></td><td><code>float</code></td><td>Mining time factor.</td></tr><tr><td><code>isTransparent</code></td><td><code>bool</code></td><td>Transparent rendering.</td></tr><tr><td><code>isLiquid</code></td><td><code>bool</code></td><td>Liquid block.</td></tr><tr><td><code>affectedByGravity</code></td><td><code>bool</code></td><td>Falls when unsupported.</td></tr><tr><td><code>breakSfx</code> / <code>breakVfx</code></td><td><code>AudioClip</code> / <code>GameObject</code></td><td>Spawned on break.</td></tr></tbody></table>
+<hr>
+<p><a href="07-Runtime-Setup.html">← Runtime Setup</a> · <a href="README.html">Back to README →</a></p></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. Structure Editor — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>6. Structure Editor</h1>
+<p>A <strong>structure</strong> is a reusable cluster of voxels — a tree, a rock, a small building — that the generator can scatter across the world. The <strong>Structure Editor</strong> lets you build them on a 3D grid.</p>
+<p><a href="05-Terrain-Rules.html">← Terrain Rules</a> · <a href="07-Runtime-Setup.html">Next: Runtime Setup →</a></p>
+<hr>
+<h2>6.1 Opening the Structure Editor</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Structure Editor</strong>. Use <strong>New Structure</strong> to create a fresh <code>VoxelStructure</code> asset, or load an existing one.</p>
+<p><img alt="Structure Editor window" src="../Images/structure-editor-window.png"></p>
+<h2>6.2 Building on the grid</h2>
+<p>The grid is editable up to <strong>32×32×32</strong>. You edit <strong>one Y layer at a time</strong>:</p>
+<ul><li>The <strong>current layer</strong> is drawn opaque.</li><li>Layers <strong>below</strong> are shown as a faded ghost for reference.</li><li>Layers <strong>above</strong> are hidden so they don't block your view.</li></ul>
+<table><thead><tr><th>Tool</th><th>Action</th></tr></thead><tbody><tr><td><strong>Brush</strong></td><td>Place the selected block.</td></tr><tr><td><strong>Eraser</strong></td><td>Remove a voxel.</td></tr><tr><td><strong>Eyedropper</strong></td><td>Pick the block under the cursor as the active block.</td></tr></tbody></table>
+<p><strong>Camera:</strong> right-drag to orbit, middle-drag to pan, scroll to zoom.</p>
+<p><img alt="Structure Editor layers and tools" src="../Images/structure-editor-layers.png"></p>
+<h2>6.3 Spawn rules</h2>
+<p>A <code>VoxelStructure</code> carries placement constraints used during generation:</p>
+<table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Random Rotation</strong></td><td>Randomize Y rotation per spawn for variety.</td></tr><tr><td><strong>Can Float</strong></td><td>Allow placement without solid ground beneath.</td></tr><tr><td><strong>Require Solid Ground</strong></td><td>Only spawn on a solid surface.</td></tr><tr><td><strong>Min / Max Spawn Height</strong></td><td>Restrict spawning to a height band.</td></tr><tr><td><strong>Spawn Above Water Only</strong></td><td>Skip underwater placement.</td></tr></tbody></table>
+<h2>6.4 Using structures in generation</h2>
+<ol><li>Add your structures to a <strong><code>StructureRegistry</code></strong> (<code>Data/DefaultMapaStructures.asset</code>),</li></ol>
+<p>   each with a <strong>spawn weight</strong> (higher = more common).</p>
+<ol><li>In the Map Editor's <strong>Procedural</strong> tab, enable <strong>Use Structures</strong> and tune</li></ol>
+<p>   <strong>Structure Density</strong> and <strong>Structure Min Distance</strong>.</p>
+<ol><li>Generate — structures are placed deterministically by position hash, respecting</li></ol>
+<p>   the minimum distance and their own spawn rules.</p>
+<p><img alt="Structures scattered across a generated world" src="../Images/structure-editor-ingame.png"></p>
+<hr>
+<p><a href="05-Terrain-Rules.html">← Terrain Rules</a> · <a href="07-Runtime-Setup.html">Next: Runtime Setup →</a></p></body></html>

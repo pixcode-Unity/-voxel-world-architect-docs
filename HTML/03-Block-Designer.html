@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Block Designer — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>3. Block Designer</h1>
+<p>Blocks are the building material of your world. Each block is a <code>VoxelBlock</code> ScriptableObject with its own textures, physical properties and behaviour. The <strong>Block Designer</strong> is the visual editor for creating and tuning them.</p>
+<p><a href="02-Texture-Atlas.html">← Texture Atlas</a> · <a href="04-Map-Editor.html">Next: Map Editor →</a></p>
+<hr>
+<h2>3.1 Opening the Block Designer</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Block Designer</strong>.</p>
+<p>The window has two panels: <strong>configuration</strong> on the left and a <strong>live 3D preview</strong> on the right (drag inside the preview to rotate the block).</p>
+<p><img alt="Block Designer window" src="../Images/block-designer-window.png"></p>
+<h2>3.2 Block properties</h2>
+<table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Block Name</strong></td><td>Display name used in palettes and lookups.</td></tr><tr><td><strong>Id</strong> (0–255)</td><td>Unique numeric id. <strong>0 is reserved for empty/air.</strong></td></tr><tr><td><strong>Is Indestructible</strong></td><td>Block can't be mined (e.g. bedrock).</td></tr><tr><td><strong>Hardness</strong></td><td>How long it takes to mine (higher = slower).</td></tr><tr><td><strong>Break SFX / VFX</strong></td><td>Audio clip and particle prefab spawned when broken.</td></tr><tr><td><strong>Is Transparent</strong></td><td>Faces behind it still render (glass, leaves).</td></tr><tr><td><strong>Is Liquid</strong></td><td>Treated as a flowing liquid; enables liquid visuals.</td></tr><tr><td><strong>Affected By Gravity</strong></td><td>Falls when unsupported (sand-like), after <strong>Fall Delay</strong>.</td></tr><tr><td><strong>Is Multi-Face</strong></td><td>Use different textures per face (top/bottom/sides).</td></tr><tr><td><strong>Use Custom Material / Mesh</strong></td><td>Render with your own material or mesh instead of a textured cube.</td></tr></tbody></table>
+<h2>3.3 Assigning textures</h2>
+<ul><li>For a uniform block, assign a single texture.</li><li>Enable <strong>Is Multi-Face</strong> to set <strong>top</strong>, <strong>bottom</strong> and <strong>side</strong> textures</li></ul>
+<p>  separately (e.g. a grass block: green top, dirt bottom, grass-side sides).</p>
+<p><img alt="Block Designer face textures" src="../Images/block-designer-faces.png"></p>
+<h2>3.4 Liquids</h2>
+<p>Enable <strong>Is Liquid</strong> to expose <strong>Liquid Visual Settings</strong>, which drive the water shader:</p>
+<table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Wave Speed / Scale / Strength</strong></td><td>Animated surface waves.</td></tr><tr><td><strong>Fresnel Power</strong></td><td>Edge reflectivity / shoreline glow.</td></tr><tr><td><strong>Smoothness</strong></td><td>How glossy the surface is.</td></tr><tr><td><strong>Color</strong></td><td>Tint of the liquid.</td></tr></tbody></table>
+<p>The designer creates/updates a water material from these settings.</p>
+<p><img alt="Liquid block settings" src="../Images/block-designer-liquid.png"></p>
+<h2>3.5 Adding the block to your world</h2>
+<ol><li>Click <strong>Integrate to Master Atlas</strong> to push this block's textures into the</li></ol>
+<p>   <a href="02-Texture-Atlas.html">atlas</a> and re-bake.</p>
+<ol><li>Add the block asset to your <strong>VoxelRegistry</strong> (<code>Data/DefaultMapVoxelTypes.asset</code>)</li></ol>
+<p>   so it can be referenced by id and shown in block palettes.</p>
+<blockquote>💡 Ids must be unique within a registry. Pick a free id; the engine looks blocks up by id at runtime via <code>WorldManager.GetVoxelBlock(byte id)</code>.</blockquote>
+<hr>
+<p><a href="02-Texture-Atlas.html">← Texture Atlas</a> · <a href="04-Map-Editor.html">Next: Map Editor →</a></p></body></html>

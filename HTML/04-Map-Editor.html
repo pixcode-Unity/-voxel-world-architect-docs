@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Map Editor — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>4. Map Editor</h1>
+<p>The <strong>Map Editor</strong> is the heart of the toolkit. It loads and saves worlds, lets you sculpt terrain by hand with brushes, and generates entire worlds procedurally.</p>
+<p><a href="03-Block-Designer.html">← Block Designer</a> · <a href="05-Terrain-Rules.html">Next: Terrain Rules →</a></p>
+<hr>
+<h2>4.1 Opening the Map Editor</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Map Editor</strong>. A fixed action toolbar (<strong>Generate / Save / Clear</strong>) sits below the tabs and is always visible. The window has three tabs: <strong>General</strong>, <strong>Tools</strong>, and <strong>Procedural</strong>.</p>
+<p><img alt="Map Editor window" src="../Images/map-editor-window.png"></p>
+<h2>4.2 General tab</h2>
+<p>Manage the world asset itself:</p>
+<ul><li><strong>Active Map</strong> — the <code>VoxelMapAsset</code> you're editing.</li><li><strong>Load / Save / Clear</strong> the world.</li><li>Assign the <strong>VoxelRegistry</strong>, <strong>StructureRegistry</strong> and <strong>VoxelAtlas</strong> the map uses.</li></ul>
+<p><img alt="Map Editor General tab" src="../Images/map-editor-general.png"></p>
+<h2>4.3 Tools tab — sculpting</h2>
+<p>Paint and reshape terrain directly in the Scene view. Pick a brush, a block from the <strong>palette</strong>, and a <strong>radius/strength</strong>, then drag in the scene.</p>
+<table><thead><tr><th>Brush</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Raise</strong></td><td>Add voxels / lift terrain.</td></tr><tr><td><strong>Lower</strong></td><td>Remove voxels / dig down.</td></tr><tr><td><strong>Paint</strong></td><td>Replace surface blocks with the selected block.</td></tr><tr><td><strong>Smooth</strong></td><td>Average heights to soften terrain.</td></tr><tr><td><strong>Flatten</strong></td><td>Level terrain to a target height.</td></tr></tbody></table>
+<p>The <strong>block palette</strong> is a clickable grid of block thumbnails (showing each block's top face).</p>
+<p><img alt="Map Editor Tools tab and brushes" src="../Images/map-editor-tools.png"></p>
+<h2>4.4 Procedural tab — generating a world</h2>
+<p>This tab exposes every generation parameter. Press <strong>Generate</strong> (toolbar) to build.</p>
+<p><strong>Noise / heightmap</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Seed</strong></td><td>Reproducible randomness.</td></tr><tr><td><strong>Noise Scale</strong></td><td>Size of terrain features (smaller = larger features).</td></tr><tr><td><strong>Base Height / Amplitude</strong></td><td>Average ground level and how tall the variation is.</td></tr><tr><td><strong>Octaves / Persistence / Lacunarity</strong></td><td>Fractal detail of the heightmap.</td></tr><tr><td><strong>Mountain params</strong></td><td>Mask + strength for tall mountainous regions.</td></tr></tbody></table>
+<p><strong>Water</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Use Sea Level</strong></td><td>Fill everything below <strong>Sea Level</strong> with the <strong>Water Block</strong>.</td></tr></tbody></table>
+<p><strong>Caves</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Use Caves</strong></td><td>Carve 3D caves.</td></tr><tr><td><strong>Cave Scale / Threshold / Min Height</strong></td><td>Size, density and lowest carve height.</td></tr></tbody></table>
+<p><strong>Terrain Rules &amp; Structures</strong> — see <a href="05-Terrain-Rules.html">Terrain Rules</a> and <a href="06-Structure-Editor.html">Structure Editor</a>.</p>
+<p><img alt="Map Editor Procedural tab" src="../Images/map-editor-procedural.png"></p>
+<h2>4.5 Live 2D preview</h2>
+<p>A <strong>400×200</strong> colored preview shows a vertical cross-section of the generated world, colored by terrain rule. It visualizes caves, water, the sea line and sky so you can tune parameters before committing to a full 3D generation.</p>
+<p><img alt="Procedural 2D preview" src="../Images/map-editor-preview2d.png"></p>
+<h2>4.6 Tips</h2>
+<ul><li>Use <strong>"Auto-configure Minecraft Layers"</strong> (in the Terrain Rules section) for a</li></ul>
+<p>  sensible grass/dirt/stone/bedrock stack to start from.</p>
+<ul><li>Generation is deterministic for a given <strong>seed</strong> — same seed, same world.</li><li><strong>Save</strong> writes the world (serialized chunk data) back into the <code>VoxelMapAsset</code>.</li></ul>
+<hr>
+<p><a href="03-Block-Designer.html">← Block Designer</a> · <a href="05-Terrain-Rules.html">Next: Terrain Rules →</a></p></body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Texture Atlas — Voxel World Architect</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+</style></head>
+<body><h1>2. Texture Atlas</h1>
+<p>All block faces are rendered from a single <strong>master atlas</strong> texture. Combining every block texture into one image lets the engine draw the whole world with very few materials, which keeps performance high.</p>
+<p><a href="01-Getting-Started.html">← Getting Started</a> · <a href="03-Block-Designer.html">Next: Block Designer →</a></p>
+<hr>
+<h2>2.1 What the atlas is</h2>
+<p>The <code>VoxelAtlas</code> asset (<code>Data/VoxelAtlas/Default Voxel Atlas.asset</code>) holds the list of source textures and bakes them into <code>Default Voxel Atlas_Baked.png</code> — a <strong>1024×1024</strong> image arranged as a <strong>16×16 grid</strong> of 64px tiles. The baked PNG is assigned to the URP material that every chunk uses.</p>
+<h2>2.2 Opening the Atlas Baker</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Atlas Baker</strong>.</p>
+<p><img alt="Atlas Baker window" src="../Images/atlas-baker-window.png"></p>
+<h2>2.3 Baking</h2>
+<ol><li>Add each block face texture to the list (or let the Block Designer add them</li></ol>
+<p>   automatically — see below).</p>
+<ol><li>Confirm the grid size (default <strong>16</strong>, giving up to 256 tiles).</li><li>Click <strong>BAKE MASTER ATLAS</strong>.</li></ol>
+<p>The baker writes the combined PNG and refreshes the URP material so all chunks pick up the new tiles immediately.</p>
+<p><img alt="Baked atlas result" src="../Images/atlas-baker-result.png"></p>
+<h2>2.4 You usually don't bake by hand</h2>
+<p>The <a href="03-Block-Designer.html">Block Designer</a> has an <strong>"Integrate to Master Atlas"</strong> button that adds a block's face textures to the atlas and bakes it for you. Use the standalone Atlas Baker when you want to re-bake everything or manage textures directly.</p>
+<blockquote>⚠️ Keep source textures <strong>square and power-of-two</strong> (e.g. 64×64). Mixed sizes are rescaled to the tile size, which can blur pixel-art.</blockquote>
+<hr>
+<p><a href="01-Getting-Started.html">← Getting Started</a> · <a href="03-Block-Designer.html">Next: Block Designer →</a></p></body></html>

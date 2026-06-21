@@ -1,0 +1,300 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel World Architect — Documentation</title><style>
+:root{color-scheme:light dark}
+body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+h1,h2,h3{line-height:1.25}h1{border-bottom:2px solid #2d7ff9;padding-bottom:.3em}
+h2{border-bottom:1px solid #e1e4e8;padding-bottom:.3em;margin-top:1.8em}
+a{color:#2d7ff9;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f2f4f7;padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left}
+th{background:#f2f4f7}tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #2d7ff9;background:#f5f9ff;border-radius:0 6px 6px 0}
+img{max-width:100%;border:1px solid #d0d7de;border-radius:8px}
+hr{border:none;border-top:1px solid #e1e4e8;margin:2em 0}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#c9d1d9}th{background:#161b22}td{background:#0d1117}tr:nth-child(even) td{background:#161b22}code{background:#161b22}pre{background:#010409}blockquote{background:#11203a}th,td{border-color:#30363d}}
+
+.toc{background:#f5f9ff;border:1px solid #d0d7de;border-radius:8px;padding:1em 1.4em;margin:1.5em 0}
+.toc h2{border:none;margin:.2em 0 .5em}.toc ol{margin:0}
+section{padding-top:1em}
+@media print{a{color:inherit}section{page-break-before:always}section:first-of-type{page-break-before:avoid}
+.toc{page-break-after:always}nav,.noprint{display:none}}
+@media(prefers-color-scheme:dark){.toc{background:#11203a;border-color:#30363d}}</style></head>
+<body><div class="toc"><h2>Contents</h2><ol><li><a href="#README">Voxel World Architect</a></li><li><a href="#01-Getting-Started">1. Getting Started</a></li><li><a href="#02-Texture-Atlas">2. Texture Atlas</a></li><li><a href="#03-Block-Designer">3. Block Designer</a></li><li><a href="#04-Map-Editor">4. Map Editor</a></li><li><a href="#05-Terrain-Rules">5. Terrain Rules</a></li><li><a href="#06-Structure-Editor">6. Structure Editor</a></li><li><a href="#07-Runtime-Setup">7. Runtime Setup</a></li><li><a href="#08-API-Reference">8. API Reference</a></li></ol></div><section id="README"><h1>Voxel World Architect</h1>
+<p><strong>A complete voxel world toolkit for Unity</strong> — design blocks, bake texture atlases, sculpt and procedurally generate worlds, build reusable structures, and ship a runtime that streams chunks smoothly with break/place interaction.</p>
+<p>By <strong>PixCode</strong></p>
+<hr>
+<p><img alt="Voxel World Architect hero shot" src="../Images/hero.png"></p>
+<hr>
+<h2>Features</h2>
+<ul><li>🎨 <strong>Block Designer</strong> — define blocks with per-face textures, hardness, gravity,</li></ul>
+<p>  transparency, liquids, custom meshes and break SFX/VFX.</p>
+<ul><li>🧱 <strong>Master Texture Atlas</strong> — one-click bake of all block textures into a single</li></ul>
+<p>  URP-ready atlas (1024×1024, 16×16 grid).</p>
+<ul><li>🗺️ <strong>Map Editor</strong> — load/save worlds, 9 in-scene sculpting brushes, and full</li></ul>
+<p>  procedural generation (noise, mountains, caves, water, terrain rules, structures).</p>
+<ul><li>🌳 <strong>Structure Editor</strong> — build reusable structures (trees, buildings) on a 3D grid.</li><li>⚙️ <strong>Terrain Rule Sets</strong> — height-based block layering, shareable across maps.</li><li>🚀 <strong>Runtime</strong> — <code>WorldManager</code> streams chunks by distance with an off-thread</li></ul>
+<p>  collider bake budget; <code>VoxelInteraction</code> handles mining/building.</p>
+<ul><li>🔌 <strong>Integration API</strong> — C# events (<code>OnVoxelChanged</code>, <code>OnBlockPlaced</code>, …) so you</li></ul>
+<p>  can hook the voxel world into your own gameplay.</p>
+<h2>Requirements</h2>
+<table><thead><tr><th>Requirement</th><th>Version</th></tr></thead><tbody><tr><td>Unity</td><td>2022.3 LTS or newer (uses Burst, Jobs)</td></tr><tr><td>Universal Render Pipeline (URP)</td><td>17.3.0+</td></tr><tr><td>Input System</td><td>1.18.0+</td></tr></tbody></table>
+<blockquote>The included <code>FPSController</code> uses the <strong>Input System</strong> package. Make sure *Project Settings → Player → Active Input Handling* is set to <strong>Both</strong> or <strong>Input System Package</strong>.</blockquote>
+<h2>Quick Start (5 minutes)</h2>
+<ol><li>Install the <strong>URP</strong> and <strong>Input System</strong> packages (see above).</li><li>Open the sample scene at <code>Assets/VoxelEnginePro/Scenes/SampleScene.unity</code>.</li><li>Press <strong>Play</strong> — walk with <strong>WASD</strong>, look with the <strong>mouse</strong>, <strong>left-click</strong> to</li></ol>
+<p>   mine and <strong>right-click</strong> to place blocks.</p>
+<ol><li>To build your own world, follow the <a href="01-Getting-Started.html">Getting Started guide</a>.</li></ol>
+<h2>Documentation</h2>
+<table><thead><tr><th>Guide</th><th>What it covers</th></tr></thead><tbody><tr><td><a href="01-Getting-Started.html">1. Getting Started</a></td><td>Install, sample scene, your first world</td></tr><tr><td><a href="02-Texture-Atlas.html">2. Texture Atlas</a></td><td>Baking the master atlas</td></tr><tr><td><a href="03-Block-Designer.html">3. Block Designer</a></td><td>Creating and configuring blocks</td></tr><tr><td><a href="04-Map-Editor.html">4. Map Editor</a></td><td>Sculpting &amp; procedural generation</td></tr><tr><td><a href="05-Terrain-Rules.html">5. Terrain Rules</a></td><td>Height-based block layering</td></tr><tr><td><a href="06-Structure-Editor.html">6. Structure Editor</a></td><td>Building reusable structures</td></tr><tr><td><a href="07-Runtime-Setup.html">7. Runtime Setup</a></td><td>WorldManager, interaction, FPS controller</td></tr><tr><td><a href="08-API-Reference.html">8. API Reference</a></td><td>Public events &amp; methods for integration</td></tr></tbody></table>
+<h2>Support</h2>
+<ul><li>Email: &lt;josevitorlopes096@gmail.com&gt;</li><li>Please include your Unity version and a description (or screenshot) of the issue.</li></ul>
+<hr>
+<p>© PixCode. All rights reserved.</p></section><section id="01-Getting-Started"><h1>1. Getting Started</h1>
+<p>This guide takes you from a fresh import to your first playable voxel world.</p>
+<p><a href="README.html">← Back to README</a> · <a href="02-Texture-Atlas.html">Next: Texture Atlas →</a></p>
+<hr>
+<h2>1.1 Installing dependencies</h2>
+<p>Voxel World Architect renders through the <strong>Universal Render Pipeline</strong> and uses the <strong>Input System</strong> package.</p>
+<ol><li>Open <strong>Window → Package Manager</strong>.</li><li>Install <strong>Universal RP</strong> (17.3.0+) and <strong>Input System</strong> (1.18.0+).</li><li>Assign a URP asset under **Project Settings → Graphics → Scriptable Render</li></ol>
+<p>   Pipeline Settings** if your project doesn't have one yet.</p>
+<ol><li>Under <strong>Project Settings → Player → Active Input Handling</strong>, choose <strong>Both</strong> or</li></ol>
+<p>   <strong>Input System Package</strong>.</p>
+<p><img alt="Package Manager with URP and Input System installed" src="../Images/getting-started-packages.png"></p>
+<h2>1.2 Opening the sample scene</h2>
+<p>Open <code>Assets/VoxelEnginePro/Scenes/SampleScene.unity</code>. Press <strong>Play</strong> and you should be standing inside a generated world.</p>
+<table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody><tr><td><strong>WASD</strong></td><td>Move</td></tr><tr><td><strong>Mouse</strong></td><td>Look</td></tr><tr><td><strong>Space</strong></td><td>Jump (double-tap to toggle fly)</td></tr><tr><td><strong>Left click</strong></td><td>Mine / break a block</td></tr><tr><td><strong>Right click</strong></td><td>Place a block</td></tr></tbody></table>
+<p><img alt="Sample scene running in the Game view" src="../Images/getting-started-sample-scene.png"></p>
+<h2>1.3 The core pieces</h2>
+<p>A voxel world is made of a few cooperating assets and one scene component:</p>
+<pre><code>VoxelMapAsset (the world)
+  ├── VoxelRegistry      → all the block types you can use
+  ├── StructureRegistry  → reusable structures (trees, buildings)
+  ├── VoxelAtlas         → the baked master texture atlas
+  └── TerrainRuleSet     → height-based block layering for generation
+
+WorldManager (scene component)
+  └── references one VoxelMapAsset and builds/streams it at runtime</code></pre>
+<p>You author the assets with the editor windows (all under the <strong>PixCode → Voxel World Architect</strong> menu), then point a <code>WorldManager</code> at your <code>VoxelMapAsset</code>.</p>
+<h2>1.4 Your first world (recommended order)</h2>
+<ol><li><strong>Create blocks</strong> with the <a href="03-Block-Designer.html">Block Designer</a>.</li><li><strong>Bake the atlas</strong> so every block shares one texture — see</li></ol>
+<p>   <a href="02-Texture-Atlas.html">Texture Atlas</a>. *(The Block Designer can do this for you.)*</p>
+<ol><li><strong>Open the <a href="04-Map-Editor.html">Map Editor</a></strong>, create/assign a <code>VoxelMapAsset</code>,</li></ol>
+<p>   and use the <strong>Procedural</strong> tab to generate terrain.</p>
+<ol><li><strong>(Optional)</strong> Build trees/houses in the <a href="06-Structure-Editor.html">Structure Editor</a></li></ol>
+<p>   and add them to a <code>StructureRegistry</code>.</p>
+<ol><li><strong>Add a <code>WorldManager</code></strong> to a scene, assign your map, and press Play — see</li></ol>
+<p>   <a href="07-Runtime-Setup.html">Runtime Setup</a>.</p>
+<blockquote>💡 In a hurry? Duplicate the sample scene and swap in your own <code>VoxelMapAsset</code>. Everything else is already wired up.</blockquote>
+<hr>
+<p><a href="README.html">← Back to README</a> · <a href="02-Texture-Atlas.html">Next: Texture Atlas →</a></p></section><section id="02-Texture-Atlas"><h1>2. Texture Atlas</h1>
+<p>All block faces are rendered from a single <strong>master atlas</strong> texture. Combining every block texture into one image lets the engine draw the whole world with very few materials, which keeps performance high.</p>
+<p><a href="01-Getting-Started.html">← Getting Started</a> · <a href="03-Block-Designer.html">Next: Block Designer →</a></p>
+<hr>
+<h2>2.1 What the atlas is</h2>
+<p>The <code>VoxelAtlas</code> asset (<code>Data/VoxelAtlas/Default Voxel Atlas.asset</code>) holds the list of source textures and bakes them into <code>Default Voxel Atlas_Baked.png</code> — a <strong>1024×1024</strong> image arranged as a <strong>16×16 grid</strong> of 64px tiles. The baked PNG is assigned to the URP material that every chunk uses.</p>
+<h2>2.2 Opening the Atlas Baker</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Atlas Baker</strong>.</p>
+<p><img alt="Atlas Baker window" src="../Images/atlas-baker-window.png"></p>
+<h2>2.3 Baking</h2>
+<ol><li>Add each block face texture to the list (or let the Block Designer add them</li></ol>
+<p>   automatically — see below).</p>
+<ol><li>Confirm the grid size (default <strong>16</strong>, giving up to 256 tiles).</li><li>Click <strong>BAKE MASTER ATLAS</strong>.</li></ol>
+<p>The baker writes the combined PNG and refreshes the URP material so all chunks pick up the new tiles immediately.</p>
+<p><img alt="Baked atlas result" src="../Images/atlas-baker-result.png"></p>
+<h2>2.4 You usually don't bake by hand</h2>
+<p>The <a href="03-Block-Designer.html">Block Designer</a> has an <strong>"Integrate to Master Atlas"</strong> button that adds a block's face textures to the atlas and bakes it for you. Use the standalone Atlas Baker when you want to re-bake everything or manage textures directly.</p>
+<blockquote>⚠️ Keep source textures <strong>square and power-of-two</strong> (e.g. 64×64). Mixed sizes are rescaled to the tile size, which can blur pixel-art.</blockquote>
+<hr>
+<p><a href="01-Getting-Started.html">← Getting Started</a> · <a href="03-Block-Designer.html">Next: Block Designer →</a></p></section><section id="03-Block-Designer"><h1>3. Block Designer</h1>
+<p>Blocks are the building material of your world. Each block is a <code>VoxelBlock</code> ScriptableObject with its own textures, physical properties and behaviour. The <strong>Block Designer</strong> is the visual editor for creating and tuning them.</p>
+<p><a href="02-Texture-Atlas.html">← Texture Atlas</a> · <a href="04-Map-Editor.html">Next: Map Editor →</a></p>
+<hr>
+<h2>3.1 Opening the Block Designer</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Block Designer</strong>.</p>
+<p>The window has two panels: <strong>configuration</strong> on the left and a <strong>live 3D preview</strong> on the right (drag inside the preview to rotate the block).</p>
+<p><img alt="Block Designer window" src="../Images/block-designer-window.png"></p>
+<h2>3.2 Block properties</h2>
+<table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Block Name</strong></td><td>Display name used in palettes and lookups.</td></tr><tr><td><strong>Id</strong> (0–255)</td><td>Unique numeric id. <strong>0 is reserved for empty/air.</strong></td></tr><tr><td><strong>Is Indestructible</strong></td><td>Block can't be mined (e.g. bedrock).</td></tr><tr><td><strong>Hardness</strong></td><td>How long it takes to mine (higher = slower).</td></tr><tr><td><strong>Break SFX / VFX</strong></td><td>Audio clip and particle prefab spawned when broken.</td></tr><tr><td><strong>Is Transparent</strong></td><td>Faces behind it still render (glass, leaves).</td></tr><tr><td><strong>Is Liquid</strong></td><td>Treated as a flowing liquid; enables liquid visuals.</td></tr><tr><td><strong>Affected By Gravity</strong></td><td>Falls when unsupported (sand-like), after <strong>Fall Delay</strong>.</td></tr><tr><td><strong>Is Multi-Face</strong></td><td>Use different textures per face (top/bottom/sides).</td></tr><tr><td><strong>Use Custom Material / Mesh</strong></td><td>Render with your own material or mesh instead of a textured cube.</td></tr></tbody></table>
+<h2>3.3 Assigning textures</h2>
+<ul><li>For a uniform block, assign a single texture.</li><li>Enable <strong>Is Multi-Face</strong> to set <strong>top</strong>, <strong>bottom</strong> and <strong>side</strong> textures</li></ul>
+<p>  separately (e.g. a grass block: green top, dirt bottom, grass-side sides).</p>
+<p><img alt="Block Designer face textures" src="../Images/block-designer-faces.png"></p>
+<h2>3.4 Liquids</h2>
+<p>Enable <strong>Is Liquid</strong> to expose <strong>Liquid Visual Settings</strong>, which drive the water shader:</p>
+<table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Wave Speed / Scale / Strength</strong></td><td>Animated surface waves.</td></tr><tr><td><strong>Fresnel Power</strong></td><td>Edge reflectivity / shoreline glow.</td></tr><tr><td><strong>Smoothness</strong></td><td>How glossy the surface is.</td></tr><tr><td><strong>Color</strong></td><td>Tint of the liquid.</td></tr></tbody></table>
+<p>The designer creates/updates a water material from these settings.</p>
+<p><img alt="Liquid block settings" src="../Images/block-designer-liquid.png"></p>
+<h2>3.5 Adding the block to your world</h2>
+<ol><li>Click <strong>Integrate to Master Atlas</strong> to push this block's textures into the</li></ol>
+<p>   <a href="02-Texture-Atlas.html">atlas</a> and re-bake.</p>
+<ol><li>Add the block asset to your <strong>VoxelRegistry</strong> (<code>Data/DefaultMapVoxelTypes.asset</code>)</li></ol>
+<p>   so it can be referenced by id and shown in block palettes.</p>
+<blockquote>💡 Ids must be unique within a registry. Pick a free id; the engine looks blocks up by id at runtime via <code>WorldManager.GetVoxelBlock(byte id)</code>.</blockquote>
+<hr>
+<p><a href="02-Texture-Atlas.html">← Texture Atlas</a> · <a href="04-Map-Editor.html">Next: Map Editor →</a></p></section><section id="04-Map-Editor"><h1>4. Map Editor</h1>
+<p>The <strong>Map Editor</strong> is the heart of the toolkit. It loads and saves worlds, lets you sculpt terrain by hand with brushes, and generates entire worlds procedurally.</p>
+<p><a href="03-Block-Designer.html">← Block Designer</a> · <a href="05-Terrain-Rules.html">Next: Terrain Rules →</a></p>
+<hr>
+<h2>4.1 Opening the Map Editor</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Map Editor</strong>. A fixed action toolbar (<strong>Generate / Save / Clear</strong>) sits below the tabs and is always visible. The window has three tabs: <strong>General</strong>, <strong>Tools</strong>, and <strong>Procedural</strong>.</p>
+<p><img alt="Map Editor window" src="../Images/map-editor-window.png"></p>
+<h2>4.2 General tab</h2>
+<p>Manage the world asset itself:</p>
+<ul><li><strong>Active Map</strong> — the <code>VoxelMapAsset</code> you're editing.</li><li><strong>Load / Save / Clear</strong> the world.</li><li>Assign the <strong>VoxelRegistry</strong>, <strong>StructureRegistry</strong> and <strong>VoxelAtlas</strong> the map uses.</li></ul>
+<p><img alt="Map Editor General tab" src="../Images/map-editor-general.png"></p>
+<h2>4.3 Tools tab — sculpting</h2>
+<p>Paint and reshape terrain directly in the Scene view. Pick a brush, a block from the <strong>palette</strong>, and a <strong>radius/strength</strong>, then drag in the scene.</p>
+<table><thead><tr><th>Brush</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Raise</strong></td><td>Add voxels / lift terrain.</td></tr><tr><td><strong>Lower</strong></td><td>Remove voxels / dig down.</td></tr><tr><td><strong>Paint</strong></td><td>Replace surface blocks with the selected block.</td></tr><tr><td><strong>Smooth</strong></td><td>Average heights to soften terrain.</td></tr><tr><td><strong>Flatten</strong></td><td>Level terrain to a target height.</td></tr></tbody></table>
+<p>The <strong>block palette</strong> is a clickable grid of block thumbnails (showing each block's top face).</p>
+<p><img alt="Map Editor Tools tab and brushes" src="../Images/map-editor-tools.png"></p>
+<h2>4.4 Procedural tab — generating a world</h2>
+<p>This tab exposes every generation parameter. Press <strong>Generate</strong> (toolbar) to build.</p>
+<p><strong>Noise / heightmap</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Seed</strong></td><td>Reproducible randomness.</td></tr><tr><td><strong>Noise Scale</strong></td><td>Size of terrain features (smaller = larger features).</td></tr><tr><td><strong>Base Height / Amplitude</strong></td><td>Average ground level and how tall the variation is.</td></tr><tr><td><strong>Octaves / Persistence / Lacunarity</strong></td><td>Fractal detail of the heightmap.</td></tr><tr><td><strong>Mountain params</strong></td><td>Mask + strength for tall mountainous regions.</td></tr></tbody></table>
+<p><strong>Water</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Use Sea Level</strong></td><td>Fill everything below <strong>Sea Level</strong> with the <strong>Water Block</strong>.</td></tr></tbody></table>
+<p><strong>Caves</strong></p>
+<table><thead><tr><th>Parameter</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Use Caves</strong></td><td>Carve 3D caves.</td></tr><tr><td><strong>Cave Scale / Threshold / Min Height</strong></td><td>Size, density and lowest carve height.</td></tr></tbody></table>
+<p><strong>Terrain Rules &amp; Structures</strong> — see <a href="05-Terrain-Rules.html">Terrain Rules</a> and <a href="06-Structure-Editor.html">Structure Editor</a>.</p>
+<p><img alt="Map Editor Procedural tab" src="../Images/map-editor-procedural.png"></p>
+<h2>4.5 Live 2D preview</h2>
+<p>A <strong>400×200</strong> colored preview shows a vertical cross-section of the generated world, colored by terrain rule. It visualizes caves, water, the sea line and sky so you can tune parameters before committing to a full 3D generation.</p>
+<p><img alt="Procedural 2D preview" src="../Images/map-editor-preview2d.png"></p>
+<h2>4.6 Tips</h2>
+<ul><li>Use <strong>"Auto-configure Minecraft Layers"</strong> (in the Terrain Rules section) for a</li></ul>
+<p>  sensible grass/dirt/stone/bedrock stack to start from.</p>
+<ul><li>Generation is deterministic for a given <strong>seed</strong> — same seed, same world.</li><li><strong>Save</strong> writes the world (serialized chunk data) back into the <code>VoxelMapAsset</code>.</li></ul>
+<hr>
+<p><a href="03-Block-Designer.html">← Block Designer</a> · <a href="05-Terrain-Rules.html">Next: Terrain Rules →</a></p></section><section id="05-Terrain-Rules"><h1>5. Terrain Rules</h1>
+<p><strong>Terrain rules</strong> decide *which block* goes at *which depth* during procedural generation. They turn a bare heightmap into layered terrain — grass on top, dirt below, stone deeper, bedrock at the bottom.</p>
+<p><a href="04-Map-Editor.html">← Map Editor</a> · <a href="06-Structure-Editor.html">Next: Structure Editor →</a></p>
+<hr>
+<h2>5.1 How a rule works</h2>
+<p>For each surface column, the generator walks from the surface down and, for every voxel, picks the <strong>highest-priority rule</strong> that matches. A <code>TerrainRule</code> matches by the voxel's <strong>depth as a percentage of the column height</strong>:</p>
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Rule Name</strong></td><td>Label for the layer.</td></tr><tr><td><strong>Block</strong></td><td>The <code>VoxelBlock</code> to place when the rule matches.</td></tr><tr><td><strong>Priority</strong></td><td>Higher priority wins when multiple rules overlap.</td></tr><tr><td><strong>Min % / Max %</strong></td><td>Vertical band (0 % = bottom, 100 % = surface) the rule covers.</td></tr><tr><td><strong>Probability</strong></td><td>Chance (0–1) the rule places its block, for scattering/noise.</td></tr><tr><td><strong>Preview Color</strong></td><td>Color used in the Map Editor's 2D preview.</td></tr></tbody></table>
+<blockquote>Example: *Grass* at 95–100 %, *Dirt* at 80–95 %, *Stone* at 1–80 %, *Bedrock* at 0–1 %.</blockquote>
+<h2>5.2 Editing rules in the Map Editor</h2>
+<p>The Map Editor's <strong>Procedural</strong> tab has a Terrain Rules list where you can add, remove, reorder (move up/down), set probability, and choose a preview color per rule. The <strong>2D preview</strong> updates live so you can see the layering.</p>
+<p><img alt="Terrain rules list in the Map Editor" src="../Images/terrain-rules-list.png"></p>
+<p>Click <strong>Auto-configure Minecraft Layers</strong> for an instant grass/dirt/stone/bedrock setup.</p>
+<h2>5.3 Reusable Terrain Rule Sets</h2>
+<p>A rule list can be saved as its own <strong><code>TerrainRuleSet</code></strong> asset and shared between maps, instead of living inline in a single <code>VoxelMapAsset</code>.</p>
+<ul><li>Create one via <strong>Assets → Create → PixCode → Voxel World Architect → Terrain Rule Set</strong>.</li><li>Edit it in its dedicated window: <strong>PixCode → Voxel World Architect → Terrain Rule Set Editor</strong>.</li><li>Reference the set from your <code>VoxelMapAsset</code> so multiple maps reuse the same layering.</li></ul>
+<p><img alt="Terrain Rule Set Editor window" src="../Images/terrain-rule-set-editor.png"></p>
+<hr>
+<p><a href="04-Map-Editor.html">← Map Editor</a> · <a href="06-Structure-Editor.html">Next: Structure Editor →</a></p></section><section id="06-Structure-Editor"><h1>6. Structure Editor</h1>
+<p>A <strong>structure</strong> is a reusable cluster of voxels — a tree, a rock, a small building — that the generator can scatter across the world. The <strong>Structure Editor</strong> lets you build them on a 3D grid.</p>
+<p><a href="05-Terrain-Rules.html">← Terrain Rules</a> · <a href="07-Runtime-Setup.html">Next: Runtime Setup →</a></p>
+<hr>
+<h2>6.1 Opening the Structure Editor</h2>
+<p>Open <strong>PixCode → Voxel World Architect → Structure Editor</strong>. Use <strong>New Structure</strong> to create a fresh <code>VoxelStructure</code> asset, or load an existing one.</p>
+<p><img alt="Structure Editor window" src="../Images/structure-editor-window.png"></p>
+<h2>6.2 Building on the grid</h2>
+<p>The grid is editable up to <strong>32×32×32</strong>. You edit <strong>one Y layer at a time</strong>:</p>
+<ul><li>The <strong>current layer</strong> is drawn opaque.</li><li>Layers <strong>below</strong> are shown as a faded ghost for reference.</li><li>Layers <strong>above</strong> are hidden so they don't block your view.</li></ul>
+<table><thead><tr><th>Tool</th><th>Action</th></tr></thead><tbody><tr><td><strong>Brush</strong></td><td>Place the selected block.</td></tr><tr><td><strong>Eraser</strong></td><td>Remove a voxel.</td></tr><tr><td><strong>Eyedropper</strong></td><td>Pick the block under the cursor as the active block.</td></tr></tbody></table>
+<p><strong>Camera:</strong> right-drag to orbit, middle-drag to pan, scroll to zoom.</p>
+<p><img alt="Structure Editor layers and tools" src="../Images/structure-editor-layers.png"></p>
+<h2>6.3 Spawn rules</h2>
+<p>A <code>VoxelStructure</code> carries placement constraints used during generation:</p>
+<table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Random Rotation</strong></td><td>Randomize Y rotation per spawn for variety.</td></tr><tr><td><strong>Can Float</strong></td><td>Allow placement without solid ground beneath.</td></tr><tr><td><strong>Require Solid Ground</strong></td><td>Only spawn on a solid surface.</td></tr><tr><td><strong>Min / Max Spawn Height</strong></td><td>Restrict spawning to a height band.</td></tr><tr><td><strong>Spawn Above Water Only</strong></td><td>Skip underwater placement.</td></tr></tbody></table>
+<h2>6.4 Using structures in generation</h2>
+<ol><li>Add your structures to a <strong><code>StructureRegistry</code></strong> (<code>Data/DefaultMapaStructures.asset</code>),</li></ol>
+<p>   each with a <strong>spawn weight</strong> (higher = more common).</p>
+<ol><li>In the Map Editor's <strong>Procedural</strong> tab, enable <strong>Use Structures</strong> and tune</li></ol>
+<p>   <strong>Structure Density</strong> and <strong>Structure Min Distance</strong>.</p>
+<ol><li>Generate — structures are placed deterministically by position hash, respecting</li></ol>
+<p>   the minimum distance and their own spawn rules.</p>
+<p><img alt="Structures scattered across a generated world" src="../Images/structure-editor-ingame.png"></p>
+<hr>
+<p><a href="05-Terrain-Rules.html">← Terrain Rules</a> · <a href="07-Runtime-Setup.html">Next: Runtime Setup →</a></p></section><section id="07-Runtime-Setup"><h1>7. Runtime Setup</h1>
+<p>This guide explains how a world comes to life at runtime: the <code>WorldManager</code> that builds and streams chunks, the <code>VoxelInteraction</code> that handles mining/building, and the sample <code>FPSController</code>.</p>
+<p><a href="06-Structure-Editor.html">← Structure Editor</a> · <a href="08-API-Reference.html">Next: API Reference →</a></p>
+<hr>
+<h2>7.1 WorldManager</h2>
+<p><code>WorldManager</code> is the single scene component that owns the live world. Add it to a GameObject and assign your <strong>Active Map</strong>.</p>
+<table><thead><tr><th>Field</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Active Map</strong></td><td>—</td><td>The <code>VoxelMapAsset</code> to load/build.</td></tr><tr><td><strong>Player Transform</strong></td><td>—</td><td>Used to decide which chunks are near enough to load.</td></tr><tr><td><strong>View Distance</strong></td><td>4</td><td>Chunk radius around the player to keep loaded.</td></tr><tr><td><strong>Max Chunk Build Milliseconds Per Frame</strong></td><td>1.5</td><td>Soft per-frame time budget for meshing chunks while streaming (always builds ≥1).</td></tr><tr><td><strong>Max Collider Bakes Per Frame</strong></td><td>2</td><td>How many off-thread-cooked colliders to assign per frame.</td></tr></tbody></table>
+<p><img alt="WorldManager component in the Inspector" src="../Images/runtime-worldmanager.png"></p>
+<h3>How streaming works (why it stays smooth)</h3>
+<ul><li><code>UpdateVisibleChunks()</code> only <strong>queues</strong> chunk positions (nearest-first); it never</li></ul>
+<p>  builds inline.</p>
+<ul><li>Each frame, visual meshes are built within the <strong>time budget</strong>, and finished</li></ul>
+<p>  colliders are baked <strong>off the main thread</strong> (Unity Jobs) and assigned a few per   frame. This avoids the frame spikes caused by cooking <code>MeshCollider</code>s inline.</p>
+<ul><li>When generating or loading a map in Play mode, the world is drained <strong>immediately</strong></li></ul>
+<p>  so the player never falls through an unbuilt floor at spawn.</p>
+<p>You normally don't call these methods — they run automatically — but they're public for advanced use (see the <a href="08-API-Reference.html">API Reference</a>).</p>
+<h2>7.2 Player interaction (VoxelInteraction)</h2>
+<p>Add <strong><code>VoxelInteraction</code></strong> to your player (or camera). It raycasts from the camera, draws a wireframe around the targeted block, shows crack textures as you mine, and:</p>
+<ul><li><strong>Left mouse</strong> — accumulates break time against the block's <strong>hardness</strong>, then removes it.</li><li><strong>Right mouse</strong> — places the selected block on the adjacent face.</li></ul>
+<p>It raises gameplay events (<code>OnBlockBroken</code>, <code>OnBlockPlaced</code>, <code>OnBlockBreakProgress</code>) you can subscribe to — see the <a href="08-API-Reference.html">API Reference</a>.</p>
+<p><img alt="Mining a block with the wireframe and cracks" src="../Images/runtime-interaction.png"></p>
+<h2>7.3 FPS Controller (sample)</h2>
+<p><code>FPSController</code> is a <strong>minimal sample</strong> controller (WASD + jump + mouse look, with a double-tap-Space fly toggle). It uses the <strong>Input System</strong> package. It is *not* a dependency of the voxel system — replace it with your own controller freely.</p>
+<table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Move / Look speed</strong></td><td>Walking and mouse sensitivity.</td></tr><tr><td><strong>Fly Speed</strong></td><td>Speed while flying.</td></tr><tr><td><strong>Double Tap Time</strong></td><td>Window to detect the double-tap that toggles flying.</td></tr></tbody></table>
+<h2>7.4 Putting a scene together from scratch</h2>
+<ol><li>Create a GameObject, add <strong><code>WorldManager</code></strong>, assign your <strong>Active Map</strong>.</li><li>Add a player with a <strong>Camera</strong>; attach <strong><code>FPSController</code></strong> (or your own) and</li></ol>
+<p>   <strong><code>VoxelInteraction</code></strong>.</p>
+<ol><li>Set the WorldManager's <strong>Player Transform</strong> to the player.</li><li>Make sure a <strong>Directional Light</strong> exists and the project uses <strong>URP</strong>.</li><li>Press <strong>Play</strong>.</li></ol>
+<blockquote>💡 The fastest path is to duplicate <code>SampleScene</code> and swap the Active Map.</blockquote>
+<hr>
+<p><a href="06-Structure-Editor.html">← Structure Editor</a> · <a href="08-API-Reference.html">Next: API Reference →</a></p></section><section id="08-API-Reference"><h1>8. API Reference</h1>
+<p>This page lists the public C# surface you'll use to integrate Voxel World Architect into your own gameplay. All runtime types live in the namespace <strong><code>PixCode.VoxelWorldArchitect</code></strong>.</p>
+<p><a href="07-Runtime-Setup.html">← Runtime Setup</a> · <a href="README.html">Back to README →</a></p>
+<hr>
+<h2>8.1 WorldManager events</h2>
+<p>Subscribe to react to the world being built or changed.</p>
+<pre><code>using PixCode.VoxelWorldArchitect;
+
+public class ScoreOnMine : MonoBehaviour
+{
+    public WorldManager world;
+
+    void OnEnable()
+    {
+        world.OnVoxelChanged  += HandleVoxelChanged;
+        world.OnWorldGenerated += () =&gt; Debug.Log("World generated");
+        world.OnWorldLoaded    += map =&gt; Debug.Log($"Loaded {map.name}");
+        world.OnWorldCleared   += () =&gt; Debug.Log("World cleared");
+    }
+
+    void OnDisable()
+    {
+        world.OnVoxelChanged -= HandleVoxelChanged;
+    }
+
+    void HandleVoxelChanged(VoxelChange change)
+    {
+        if (change.IsRemoval)
+            Debug.Log($"Broke {change.PreviousBlock?.blockName} at {change.Position}");
+    }
+}</code></pre>
+<table><thead><tr><th>Event</th><th>Signature</th><th>Raised when</th></tr></thead><tbody><tr><td><code>OnVoxelChanged</code></td><td><code>Action&lt;VoxelChange&gt;</code></td><td>Any voxel is placed, removed or replaced.</td></tr><tr><td><code>OnWorldGenerated</code></td><td><code>Action</code></td><td>Procedural generation finishes.</td></tr><tr><td><code>OnWorldLoaded</code></td><td><code>Action&lt;VoxelMapAsset&gt;</code></td><td>A map is loaded from an asset.</td></tr><tr><td><code>OnWorldCleared</code></td><td><code>Action</code></td><td>The world is cleared.</td></tr></tbody></table>
+<h2>8.2 The <code>VoxelChange</code> struct</h2>
+<p>Passed to <code>OnVoxelChanged</code>. Describes one modification.</p>
+<table><thead><tr><th>Member</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>Position</code></td><td><code>Vector3Int</code></td><td>World-space cell that changed.</td></tr><tr><td><code>PreviousId</code> / <code>NewId</code></td><td><code>byte</code></td><td>Block id before/after (<code>0</code> = air).</td></tr><tr><td><code>PreviousBlock</code> / <code>NewBlock</code></td><td><code>VoxelBlock</code></td><td>Block definitions before/after (may be null).</td></tr><tr><td><code>IsPlacement</code></td><td><code>bool</code></td><td>Empty cell was filled.</td></tr><tr><td><code>IsRemoval</code></td><td><code>bool</code></td><td>Block was removed (became empty).</td></tr><tr><td><code>IsReplacement</code></td><td><code>bool</code></td><td>One block type swapped for a different one.</td></tr></tbody></table>
+<h2>8.3 WorldManager methods</h2>
+<p>The most useful public methods for gameplay and tooling:</p>
+<table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>SetVoxel(Vector3Int pos, byte id)</code></td><td>Place/replace a voxel; marks chunks dirty, updates borders, raises <code>OnVoxelChanged</code>.</td></tr><tr><td><code>byte GetVoxelAt(Vector3Int pos)</code></td><td>Read the block id at a cell (<code>0</code> = air).</td></tr><tr><td><code>BreakVoxel(Vector3 worldPos)</code></td><td>Remove the voxel at a world position.</td></tr><tr><td><code>VoxelBlock GetVoxelBlock(byte id)</code></td><td>Resolve a block id to its definition.</td></tr><tr><td><code>GenerateWorld(bool terrain = true, bool structures = true, bool applyEdits = false)</code></td><td>Procedurally (re)generate the active map.</td></tr><tr><td><code>LoadFromAsset(VoxelMapAsset asset)</code></td><td>Load a saved world from an asset.</td></tr><tr><td><code>ClearWorld()</code></td><td>Remove all chunks/voxels.</td></tr><tr><td><code>BeginBatchUpdate()</code> / <code>EndBatchUpdate()</code></td><td>Group many <code>SetVoxel</code> calls into a single rebuild.</td></tr><tr><td><code>bool IsVoxelTransparent(Vector3Int pos)</code></td><td>Whether the block at a cell is transparent.</td></tr><tr><td><code>bool ShouldRenderFace(Vector3Int voxel, Vector3Int neighbor)</code></td><td>Face-culling test between two cells.</td></tr><tr><td><code>CheckGravityAt(Vector3Int pos)</code></td><td>Trigger gravity evaluation for falling blocks.</td></tr><tr><td><code>SaveEditsToAsset()</code> / <code>BakeFullWorldToAsset()</code></td><td>Persist runtime edits back to the map asset.</td></tr></tbody></table>
+<h3>Bulk edits</h3>
+<p>Wrap many edits to avoid rebuilding chunks repeatedly:</p>
+<pre><code>world.BeginBatchUpdate();
+for (int x = 0; x &lt; 10; x++)
+    world.SetVoxel(new Vector3Int(x, 5, 0), grassId);
+world.EndBatchUpdate(); // one rebuild instead of ten</code></pre>
+<h2>8.4 VoxelInteraction events</h2>
+<p>On the player's interaction component:</p>
+<table><thead><tr><th>Event</th><th>Signature</th><th>Raised when</th></tr></thead><tbody><tr><td><code>OnBlockBroken</code></td><td><code>Action&lt;Vector3Int, VoxelBlock&gt;</code></td><td>A block finishes breaking.</td></tr><tr><td><code>OnBlockPlaced</code></td><td><code>Action&lt;Vector3Int, VoxelBlock&gt;</code></td><td>A block is placed.</td></tr><tr><td><code>OnBlockBreakProgress</code></td><td><code>Action&lt;Vector3Int, VoxelBlock, float&gt;</code></td><td>Mining progress (0–1) updates each frame.</td></tr></tbody></table>
+<pre><code>voxelInteraction.OnBlockBroken += (pos, block) =&gt;
+    inventory.Add(block.blockName, 1);
+
+voxelInteraction.OnBlockBreakProgress += (pos, block, t) =&gt;
+    miningBar.value = t; // 0..1</code></pre>
+<blockquote>For most gameplay logic prefer <code>WorldManager.OnVoxelChanged</code> (fires for *all* changes, including procedural and scripted edits). Use the <code>VoxelInteraction</code> events when you specifically care about the *player's* mining/building actions.</blockquote>
+<h2>8.5 VoxelBlock (block definition)</h2>
+<p><code>VoxelBlock</code> is a ScriptableObject; the fields below are commonly read in gameplay:</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>blockName</code></td><td><code>string</code></td><td>Display name.</td></tr><tr><td><code>id</code></td><td><code>byte</code></td><td>Unique id (<code>0</code> = air).</td></tr><tr><td><code>isIndestructible</code></td><td><code>bool</code></td><td>Cannot be mined.</td></tr><tr><td><code>hardness</code></td><td><code>float</code></td><td>Mining time factor.</td></tr><tr><td><code>isTransparent</code></td><td><code>bool</code></td><td>Transparent rendering.</td></tr><tr><td><code>isLiquid</code></td><td><code>bool</code></td><td>Liquid block.</td></tr><tr><td><code>affectedByGravity</code></td><td><code>bool</code></td><td>Falls when unsupported.</td></tr><tr><td><code>breakSfx</code> / <code>breakVfx</code></td><td><code>AudioClip</code> / <code>GameObject</code></td><td>Spawned on break.</td></tr></tbody></table>
+<hr>
+<p><a href="07-Runtime-Setup.html">← Runtime Setup</a> · <a href="README.html">Back to README →</a></p></section></body></html>
